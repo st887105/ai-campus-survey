@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>車城國小｜跨校社群AI智慧校園問卷</title>
+<style>
+:root{--pri:#1a5fb4;--pri-d:#0f3f7a;--pri-l:#e7f0fb;--ok:#1e7d4f;--ok-l:#e3f4ea;--bad:#b3261e;--bad-l:#fbe7e6;--warn:#8a5a00;--warn-l:#fff4d6;
+--bg:#f4f6fa;--card:#fff;--line:#dde3ec;--tx:#1d2433;--tx2:#5b6578;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;font-size:16px}
+header{position:sticky;top:0;z-index:30;background:var(--pri-d);color:#fff}
+.nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:12px}
+.brand{font-weight:700;font-size:17px}
+.brand small{display:block;font-weight:400;font-size:12px;opacity:.8}
+.menu{display:flex;gap:6px}
+.menu a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px}
+.menu a.on,.menu a:hover{background:rgba(255,255,255,.18)}
+.hamb{display:none;background:none;border:0;color:#fff;font-size:26px;min-width:44px;min-height:44px;cursor:pointer}
+@media(max-width:720px){.hamb{display:block}.menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--pri-d);flex-direction:column;padding:8px 12px 14px}.menu.open{display:flex}.menu a{padding:12px}}
+main{max-width:1100px;margin:auto;padding:20px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:16px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:0 0 10px}h3{font-size:16px;margin:16px 0 8px}
+.muted{color:var(--tx2);font-size:14px}
+label.f{display:block;font-weight:600;margin:14px 0 6px}
+label.f .req{color:var(--bad)}
+input[type=text],input[type=date],input[type=password],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;min-height:44px}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px;background:#fff;font-size:15px}
+.opts input{width:18px;height:18px;accent-color:var(--pri)}
+.opts label:has(input:checked){background:var(--pri-l);border-color:var(--pri);color:var(--pri-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--pri);background:#fff;color:var(--pri);padding:10px 18px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+.btn.pri{background:var(--pri);color:#fff}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:14px}
+.err{color:var(--bad);font-size:14px;margin-top:6px}
+.acc{border:1px solid var(--line);border-radius:var(--r);background:#fff;margin-bottom:12px;overflow:hidden}
+.acc>button{width:100%;text-align:left;background:#fff;border:0;padding:16px 20px;font:inherit;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;min-height:56px}
+.acc>button .st{font-size:13px;font-weight:500;color:var(--tx2)}
+.acc>button .st.done{color:var(--ok)}
+.acc .body{display:none;padding:0 20px 18px;border-top:1px solid var(--line)}
+.acc.open .body{display:block}
+.acc.open>button{background:var(--pri-l)}
+.chev{transition:transform .2s}.acc.open .chev{transform:rotate(90deg)}
+.info{background:var(--pri-l);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--pri-d)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#1d2433;color:#fff;padding:12px 20px;border-radius:10px;z-index:100;transition:transform .3s;max-width:90vw;font-size:15px}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.ok{background:var(--ok)}.toast.bad{background:var(--bad)}
+.modal-bg{position:fixed;inset:0;background:rgba(15,25,45,.5);display:none;align-items:center;justify-content:center;z-index:90;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:14px;padding:22px;width:100%;max-width:520px;max-height:85vh;overflow:auto}
+.banner{display:none;background:var(--bad-l);color:var(--bad);padding:10px 16px;text-align:center;font-size:14px}
+.banner.show{display:block}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.metric{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.metric .v{font-size:28px;font-weight:700;color:var(--pri-d)}
+.metric .l{font-size:13px;color:var(--tx2)}
+.bars .row{display:grid;grid-template-columns:minmax(90px,180px) 1fr 82px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.bars .track{background:#eef1f6;border-radius:6px;height:16px;overflow:hidden}
+.bars .fill{background:var(--pri);height:100%;border-radius:6px}
+.bars .num{text-align:right;color:var(--tx2);font-variant-numeric:tabular-nums}
+@media(max-width:520px){.bars .row{grid-template-columns:1fr 70px}.bars .track{grid-column:1/-1;grid-row:2}}
+.sec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+@media(max-width:400px){.sec-grid{grid-template-columns:1fr}}
+.cmt{border-bottom:1px solid var(--line);padding:10px 0}
+.cmt:last-child{border:0}
+.cmt .who{font-size:13px;color:var(--tx2)}
+.cmt .txt{white-space:pre-wrap}
+.cmts{max-height:420px;overflow:auto}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.kebab{position:relative}
+.kebab>button{background:#fff;border:1px solid var(--line);border-radius:8px;min-width:44px;min-height:44px;font-size:22px;cursor:pointer}
+.kebab .dd{display:none;position:absolute;right:0;top:110%;background:#fff;border:1px solid var(--line);border-radius:10px;min-width:200px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.kebab.open .dd{display:block}
+.kebab .dd button{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 16px;font:inherit;cursor:pointer}
+.kebab .dd button:hover{background:var(--pri-l)}
+.sk{background:linear-gradient(90deg,#eef1f6 25%,#f7f9fc 50%,#eef1f6 75%);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:8px;height:16px;margin:10px 0}
+@keyframes sk{to{background-position:-200% 0}}
+.tbl-wrap{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top;min-width:90px}
+th{background:#f0f4fa;position:sticky;top:0}
+.summary{white-space:pre-wrap;line-height:1.8}
+.summary-box{background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--tx2);font-size:13px;padding:20px 12px 30px}
+footer button{background:none;border:0;color:var(--pri);cursor:pointer;font:inherit;text-decoration:underline}
+.spin{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:rot .8s linear infinite}
+.btn:not(.pri) .spin{border-color:rgba(26,95,180,.25);border-top-color:var(--pri)}
+@keyframes rot{to{transform:rotate(360deg)}}
+.pill{display:inline-block;background:var(--pri-l);color:var(--pri-d);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:4px}
+</style>
+</head>
+<body>
+<div id="banner" class="banner">⚠️ 系統暫時無法連線，請確認網路後重新整理頁面。</div>
+<header>
+  <div class="nav">
+    <div class="brand">車城國小｜跨校社群AI智慧校園問卷<small>115年度數位精進計畫・重點學校</small></div>
+    <button class="hamb" id="hamb" aria-label="開啟選單">☰</button>
+    <nav class="menu" id="menu">
+      <a href="#/" data-r="survey">填寫問卷</a>
+      <a href="#/admin" data-r="admin">教師後台</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ===================== 問卷 ===================== -->
+<section id="view-survey">
+  <div class="card">
+    <h1>跨校社群 AI 智慧校園 研習回饋問卷</h1>
+    <div class="muted">感謝您參加本次數位研習！請先填寫基本資料，再進入問卷（約 5 分鐘）。資料僅供計畫成果統計使用。</div>
+  </div>
+
+  <div class="card" id="stepInfo">
+    <h2>1. 基本資料</h2>
+    <div class="grid2">
+      <div><label class="f" for="trainingDate">研習日期 <span class="req">*</span></label><input type="date" id="trainingDate"></div>
+      <div><label class="f" for="trainingName">研習名稱 <span class="req">*</span></label><select id="trainingName"></select></div>
+      <div><label class="f" for="school">在職學校 <span class="req">*</span></label><input type="text" id="school" placeholder="屏東縣車城國小" maxlength="40"></div>
+      <div><label class="f" for="name">姓名 <span class="req">*</span></label><input type="text" id="name" placeholder="王小明" maxlength="20"></div>
+    </div>
+    <div class="err" id="infoErr"></div>
+    <div style="margin-top:16px"><button class="btn pri" id="btnStart">進入問卷 →</button></div>
+  </div>
+
+  <div id="stepSurvey" class="hidden">
+    <div class="info" style="margin-bottom:12px" id="whoInfo"></div>
+
+    <div class="acc open" data-sec="2">
+      <button type="button"><span><span class="chev">▸</span> 2. 跨校社群 AI 智慧校園（行政面）</span><span class="st">未完成</span></button>
+      <div class="body">
+        <label class="f">目前 6 項研習中，您已經完成哪些？（已完成 <b id="cntCourses">0</b> 項）</label>
+        <div class="opts" id="completedCourses"></div>
+        <label class="f">目前您自己使用的 AI 工具有哪些？<span class="req">*</span></label>
+        <div class="opts" id="adminTools"></div>
+        <input type="text" id="adminToolsOther" class="hidden" placeholder="請填寫其他 AI 工具" style="margin-top:8px">
+        <label class="f">AI 智慧校園在「行政」上可能有哪些幫助？</label>
+        <div class="opts" id="adminHelps"></div>
+        <textarea id="adminHelpText" placeholder="可補充說明實際例子" style="margin-top:8px"></textarea>
+        <label class="f">AI 智慧校園在「行政」上可能產生哪些問題？</label>
+        <div class="opts" id="adminProblems"></div>
+        <textarea id="adminProblemText" placeholder="可補充說明您的疑慮" style="margin-top:8px"></textarea>
+        <div class="err" data-err="2"></div>
+        <div style="margin-top:14px"><button class="btn" type="button" data-next="3">下一部分 →</button></div>
+      </div>
+    </div>
+
+    <div class="acc" data-sec="3">
+      <button type="button"><span><span class="chev">▸</span> 3. 跨校社群 AI 智慧校園（教學面）</span><span class="st">未完成</span></button>
+      <div class="body">
+        <label class="f">目前學生使用的學習平台有哪些？<span class="req">*</span></label>
+        <div class="opts" id="studentPlatforms"></div>
+        <input type="text" id="studentPlatformsOther" class="hidden" placeholder="請填寫其他平台" style="margin-top:8px">
+        <label class="f">目前學生使用的 AI 工具有哪些？<span class="req">*</span></label>
+        <div class="opts" id="studentTools"></div>
+        <input type="text" id="studentToolsOther" class="hidden" placeholder="請填寫其他 AI 工具" style="margin-top:8px">
+        <label class="f">AI 智慧校園在「教育現場」上可能有哪些幫助？</label>
+        <div class="opts" id="teachHelps"></div>
+        <textarea id="teachHelpText" placeholder="可補充說明課堂實例" style="margin-top:8px"></textarea>
+        <label class="f">AI 智慧校園在「教育現場」上可能產生哪些問題？</label>
+        <div class="opts" id="teachProblems"></div>
+        <textarea id="teachProblemText" placeholder="可補充說明您的觀察" style="margin-top:8px"></textarea>
+        <div class="err" data-err="3"></div>
+        <div style="margin-top:14px"><button class="btn" type="button" data-next="4">下一部分 →</button></div>
+      </div>
+    </div>
+
+    <div class="acc" data-sec="4">
+      <button type="button"><span><span class="chev">▸</span> 4. 跨校社群活動辦理（講師回饋）</span><span class="st">未完成</span></button>
+      <div class="body">
+        <div class="grid2">
+          <div><label class="f" for="lecturerName">在數位研習增能中，您最欣賞哪一位講師？</label><input type="text" id="lecturerName" placeholder="講師姓名" maxlength="30"></div>
+          <div><label class="f" for="lecturerCourse">該講師授課的研習</label><select id="lecturerCourse"></select></div>
+        </div>
+        <label class="f" for="lecturerHelp">他的內容對您的教學有什麼幫助？</label>
+        <textarea id="lecturerHelp" placeholder="例如：學會用 Gemini 產生分層學習單，已用在五年級數學"></textarea>
+        <div style="margin-top:14px"><button class="btn" type="button" data-next="5">下一部分 →</button></div>
+      </div>
+    </div>
+
+    <div class="acc" data-sec="5">
+      <button type="button"><span><span class="chev">▸</span> 5. 跨校社群推動心得與建議</span><span class="st">未完成</span></button>
+      <div class="body">
+        <label class="f">希望未來增加哪些研習內容？</label>
+        <div class="opts" id="desiredTopics"></div>
+        <input type="text" id="desiredTopicsOther" class="hidden" placeholder="請填寫其他希望的研習主題" style="margin-top:8px">
+        <label class="f" for="suggestion">對於數位研習增能，您有什麼建議？</label>
+        <textarea id="suggestion" placeholder="時間安排、場地、上課方式、內容深度……都歡迎提出"></textarea>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center">
+      <button class="btn pri" id="btnSubmit" style="min-width:200px">確認並送出問卷</button>
+      <div class="err" id="submitErr"></div>
+    </div>
+  </div>
+
+  <div id="stepDone" class="card hidden" style="text-align:center">
+    <h2 style="color:var(--ok)">✅ 問卷已送出，感謝您的填寫！</h2>
+    <p class="muted" id="doneInfo"></p>
+    <button class="btn" id="btnAgain">再填一份（換人填寫）</button>
+  </div>
+</section>
+
+<!-- ===================== 後台 ===================== -->
+<section id="view-admin" class="hidden">
+  <div id="adminLocked" class="card" style="text-align:center">
+    <h2>🔒 教師後台</h2>
+    <p class="muted">請輸入後台密碼以查看統計與留言。</p>
+    <button class="btn pri" id="btnOpenLogin">登入後台</button>
+  </div>
+
+  <div id="adminPanel" class="hidden">
+    <div class="toolbar">
+      <div><h1 style="margin:0">教師後台・統計總覽</h1><div class="muted" id="lastLoad"></div></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <select id="filterCourse" style="width:auto;min-width:180px"></select>
+        <button class="btn sm" id="btnReload">↻ 重新整理</button>
+        <div class="kebab" id="kebab">
+          <button aria-label="更多操作">⋮</button>
+          <div class="dd">
+            <button data-k="csv">⬇ 匯出 CSV</button>
+            <button data-k="sheet">📊 開啟試算表</button>
+            <button data-k="ai">✨ 重新產生 AI 總結</button>
+            <button data-k="logout">🚪 登出後台</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="adminSkeleton">
+      <div class="metrics"><div class="metric"><div class="sk" style="width:50%"></div><div class="sk"></div></div><div class="metric"><div class="sk" style="width:50%"></div><div class="sk"></div></div><div class="metric"><div class="sk" style="width:50%"></div><div class="sk"></div></div></div>
+      <div class="card"><div class="sk" style="width:30%"></div><div class="sk"></div><div class="sk" style="width:80%"></div><div class="sk" style="width:60%"></div></div>
+    </div>
+
+    <div id="adminContent" class="hidden">
+      <div class="metrics" id="metrics"></div>
+
+      <div class="card">
+        <div class="toolbar" style="margin:0 0 8px"><h2 style="margin:0">✨ 學員建議 AI 總結</h2><button class="btn sm" id="btnAI">產生 / 更新總結</button></div>
+        <div id="aiBox" class="summary-box"><span class="muted">尚未產生總結。累積一定回覆後，按「產生 / 更新總結」。</span></div>
+      </div>
+
+      <div class="card"><h2>研習場次分布</h2><div class="bars" id="chTraining"></div></div>
+
+      <h2 style="margin-top:24px">2. 跨校社群 AI 智慧校園（行政面）</h2>
+      <div class="sec-grid">
+        <div class="card"><h3>已完成研習（各項人次比例）</h3><div class="bars" id="chCourses"></div></div>
+        <div class="card"><h3>已完成項數分布</h3><div class="bars" id="chCount"></div></div>
+        <div class="card"><h3>自己使用的 AI 工具</h3><div class="bars" id="chAdminTools"></div></div>
+        <div class="card"><h3>行政面幫助</h3><div class="bars" id="chAdminHelps"></div></div>
+        <div class="card"><h3>行政面問題</h3><div class="bars" id="chAdminProblems"></div></div>
+        <div class="card"><h3>留言：行政面幫助／問題（新→舊）</h3><div class="cmts" id="cmAdmin"></div></div>
+      </div>
+
+      <h2 style="margin-top:24px">3. 跨校社群 AI 智慧校園（教學面）</h2>
+      <div class="sec-grid">
+        <div class="card"><h3>學生使用平台</h3><div class="bars" id="chPlatforms"></div></div>
+        <div class="card"><h3>學生使用 AI 工具</h3><div class="bars" id="chStudentTools"></div></div>
+        <div class="card"><h3>教學面幫助</h3><div class="bars" id="chTeachHelps"></div></div>
+        <div class="card"><h3>教學面問題</h3><div class="bars" id="chTeachProblems"></div></div>
+        <div class="card" style="grid-column:1/-1"><h3>留言：教學面幫助／問題（新→舊）</h3><div class="cmts" id="cmTeach"></div></div>
+      </div>
+
+      <h2 style="margin-top:24px">4. 跨校社群活動辦理（講師回饋）</h2>
+      <div class="sec-grid">
+        <div class="card"><h3>最受欣賞講師（提及人次）</h3><div class="bars" id="chLecturer"></div></div>
+        <div class="card"><h3>講師授課研習</h3><div class="bars" id="chLecturerCourse"></div></div>
+        <div class="card" style="grid-column:1/-1"><h3>留言：講師內容對教學的幫助（新→舊）</h3><div class="cmts" id="cmLecturer"></div></div>
+      </div>
+
+      <h2 style="margin-top:24px">5. 跨校社群推動心得與建議</h2>
+      <div class="sec-grid">
+        <div class="card"><h3>希望增加的研習內容</h3><div class="bars" id="chTopics"></div></div>
+        <div class="card"><h3>留言：建議（新→舊）</h3><div class="cmts" id="cmSuggest"></div></div>
+      </div>
+
+      <div class="card" style="margin-top:24px">
+        <div class="toolbar" style="margin:0 0 8px"><h2 style="margin:0">全部回覆明細（新→舊）</h2><input type="text" id="tblSearch" placeholder="搜尋學校、姓名或內容" style="max-width:280px"></div>
+        <div class="tbl-wrap"><table id="tbl"></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  車城國小資訊老師徐吉德整理製作@2026 ・ <button id="btnVer"></button>
+</footer>
+
+<!-- Modal：登入 -->
+<div class="modal-bg" id="mLogin">
+  <div class="modal">
+    <h2>🔒 教師後台登入</h2>
+    <label class="f" for="adminPw">後台密碼</label>
+    <input type="password" id="adminPw" autocomplete="current-password">
+    <div class="err" id="loginErr"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
+      <button class="btn" data-close>取消</button>
+      <button class="btn pri" id="btnLogin">登入</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal：送出確認 -->
+<div class="modal-bg" id="mConfirm">
+  <div class="modal">
+    <h2>確認送出</h2>
+    <div id="confirmBody" class="muted"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
+      <button class="btn" data-close>返回修改</button>
+      <button class="btn pri" id="btnConfirm">確認送出</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal：版本紀錄 -->
+<div class="modal-bg" id="mVer">
+  <div class="modal">
+    <h2>版本更新紀錄</h2>
+    <div id="verBody"></div>
+    <div style="text-align:right;margin-top:16px"><button class="btn" data-close>關閉</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================== 設定 ================== */
+const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyJ4vGWJKUhjwbdxzbSvLjJn56CMMNJbQS2XV5eeC8-7fH3ToJ-C5nbHIE4E_ekNrrPuQ/exec';
+const APP_VERSION = 'v1.0.0';
+const CHANGELOG = [
+  { version: 'v1.0.0', date: '2026-11-29', desc: '首版：基本資料＋四部分問卷、教師後台（選項比例、留言新到舊、明細、CSV 匯出）、Gemini 學員建議總結' }
+];
+
+const COURSES = [
+  'A1 數位學習工作坊(一)（3小時，必修）',
+  'A2 數位學習工作坊(二)（3小時，必修）',
+  'A3 資訊素養增能研習（3小時，必修）',
+  'B1 科技輔助自主學習工作坊（12小時，進階選修）',
+  'B3 數位教學指引培力工作坊（3小時，必修）',
+  'B5-1 生成式AI與教育應用工作坊（3小時，必修）'
+];
+const OPTS = {
+  completedCourses: COURSES.map(c => c.split('（')[0]),
+  adminTools: ['e度', 'Gemini', 'ChatGPT', 'Claude', '尚未使用', '其他'],
+  adminHelps: ['公文／簽呈撰寫', '會議紀錄整理', '資料統計分析', '活動企劃與成果報告', '行政流程自動化', '家長／對外溝通文稿', '其他'],
+  adminProblems: ['資料隱私與資安', '內容正確性需查核', '同仁數位能力落差', '經費與帳號授權', '過度依賴 AI', '學習成本與時間', '其他'],
+  studentPlatforms: ['因材網', '均一', '學習吧', 'Cool English', '其他'],
+  studentTools: ['e度', 'Gemini', 'ChatGPT', 'Claude', '尚未使用', '其他'],
+  teachHelps: ['差異化／個別化學習', '教材與學習單生成', '即時回饋與評量', '提升學習動機', '減輕備課負擔', '補救教學', '其他'],
+  teachProblems: ['學生抄襲或過度依賴', 'AI 內容錯誤', '學生帳號與年齡限制', '設備或網路不足', '城鄉數位落差', '資訊倫理與隱私', '其他'],
+  desiredTopics: ['生成式 AI 教學實作', 'AI 行政自動化（GAS／試算表）', 'AI 素養與資訊倫理', '因材網等平台進階應用', 'AI 評量與差異化教學', '程式設計與 AI 機器人', 'AI 繪圖／影音創作', '其他']
+};
+const OTHER_INPUT = { adminTools: 'adminToolsOther', studentPlatforms: 'studentPlatformsOther', studentTools: 'studentToolsOther', desiredTopics: 'desiredTopicsOther' };
+
+/* ================== 共用 ================== */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function toast(msg, type) {
+  const t = $('#toast'); t.textContent = msg; t.className = 'toast show ' + (type || '');
+  clearTimeout(t._h); t._h = setTimeout(() => t.className = 'toast', 3200);
+}
+function showErrBanner(on) { $('#banner').classList.toggle('show', !!on); }
+function busy(btn, on, text) {
+  if (on) { btn._t = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>' + (text || '處理中…'); }
+  else { btn.disabled = false; if (btn._t) btn.innerHTML = btn._t; }
+}
+function gasReady() { return DEFAULT_GAS_URL && DEFAULT_GAS_URL.startsWith('https://script.google.com/'); }
+
+function callGAS_JSONP(params, callback) {
+  const cbName = 'cb_' + Date.now() + '_' + Math.floor(Math.random() * 1e4);
+  const script = document.createElement('script');
+  const done = (err, data) => { delete window[cbName]; script.remove(); callback(err, data); };
+  window[cbName] = data => done(null, data);
+  script.onerror = () => done(new Error('JSONP 連線失敗'));
+  script.src = DEFAULT_GAS_URL + '?' + Object.entries({ ...params, callback: cbName }).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
+  document.head.appendChild(script);
+}
+async function callGAS_POST(data) {
+  try {
+    const res = await fetch(DEFAULT_GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(data), redirect: 'follow' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    showErrBanner(false);
+    return await res.json();
+  } catch (err) {
+    showErrBanner(true);
+    throw new Error('POST 連線失敗，請確認網路或稍後再試');
+  }
+}
+
+/* ================== Modal / 選單 / 路由 ================== */
+function openModal(id) { $(id).classList.add('show'); }
+function closeModal(el) { el.closest('.modal-bg').classList.remove('show'); }
+$$('[data-close]').forEach(b => b.onclick = () => closeModal(b));
+$$('.modal-bg').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('show'); }));
+$('#hamb').onclick = () => $('#menu').classList.toggle('open');
+$$('#menu a').forEach(a => a.addEventListener('click', () => $('#menu').classList.remove('open')));
+
+function route() {
+  const r = location.hash.startsWith('#/admin') ? 'admin' : 'survey';
+  $('#view-survey').classList.toggle('hidden', r !== 'survey');
+  $('#view-admin').classList.toggle('hidden', r !== 'admin');
+  $$('#menu a').forEach(a => a.classList.toggle('on', a.dataset.r === r));
+  if (r === 'admin') initAdmin();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+
+$('#btnVer').textContent = '版本 ' + APP_VERSION;
+$('#btnVer').onclick = () => {
+  $('#verBody').innerHTML = CHANGELOG.map(c => `<div class="cmt"><b>${esc(c.version)}</b> <span class="muted">${esc(c.date)}</span><div>${esc(c.desc)}</div></div>`).join('');
+  openModal('#mVer');
+};
+
+/* ================== 問卷 ================== */
+function buildOpts() {
+  $('#trainingName').innerHTML = '<option value="">請選擇本次研習</option>' + COURSES.map(c => `<option>${esc(c)}</option>`).join('');
+  $('#lecturerCourse').innerHTML = '<option value="">請選擇</option>' + COURSES.map(c => `<option>${esc(c)}</option>`).join('');
+  Object.entries(OPTS).forEach(([id, list]) => {
+    const box = document.getElementById(id);
+    box.innerHTML = list.map(v => `<label><input type="checkbox" value="${esc(v)}"> ${esc(v)}</label>`).join('');
+    box.addEventListener('change', () => {
+      if (OTHER_INPUT[id]) {
+        const on = box.querySelector('input[value="其他"]').checked;
+        document.getElementById(OTHER_INPUT[id]).classList.toggle('hidden', !on);
+      }
+      if (id === 'completedCourses') $('#cntCourses').textContent = getChecks(id).length;
+      updateStatus();
+    });
+  });
+  $('#trainingDate').value = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+  // 記住上次填寫的學校
+  try { const s = localStorage.getItem('aics_school'); if (s) $('#school').value = s; } catch (e) {}
+}
+const getChecks = id => $$('#' + id + ' input:checked').map(i => i.value);
+const val = id => document.getElementById(id).value.trim();
+
+$('#btnStart').onclick = () => {
+  const miss = [['trainingDate', '研習日期'], ['trainingName', '研習名稱'], ['school', '在職學校'], ['name', '姓名']].filter(([id]) => !val(id)).map(x => x[1]);
+  if (miss.length) { $('#infoErr').textContent = '請填寫：' + miss.join('、'); return; }
+  $('#infoErr').textContent = '';
+  try { localStorage.setItem('aics_school', val('school')); } catch (e) {}
+  $('#whoInfo').innerHTML = `📌 ${esc(val('trainingDate'))}｜${esc(val('trainingName'))}｜${esc(val('school'))} ${esc(val('name'))} <button class="btn sm" id="btnEditInfo" style="margin-left:8px">修改</button>`;
+  $('#btnEditInfo').onclick = () => { $('#stepInfo').classList.remove('hidden'); $('#stepSurvey').classList.add('hidden'); };
+  // 已完成研習：自動勾選本次研習（可取消）
+  const code = val('trainingName').split(' ')[0];
+  const cb = $$('#completedCourses input').find(i => i.value.startsWith(code + ' '));
+  if (cb && !getChecks('completedCourses').length) { cb.checked = true; $('#cntCourses').textContent = 1; }
+  $('#stepInfo').classList.add('hidden');
+  $('#stepSurvey').classList.remove('hidden');
+  updateStatus();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+// 文字欄 Enter 直接進入問卷
+['school', 'name'].forEach(id => document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') $('#btnStart').click(); }));
+
+$$('.acc>button').forEach(b => b.onclick = () => b.parentElement.classList.toggle('open'));
+$$('[data-next]').forEach(b => b.onclick = () => {
+  const cur = b.closest('.acc'), sec = cur.dataset.sec;
+  const err = validateSec(sec);
+  const box = cur.querySelector('[data-err]');
+  if (box) box.textContent = err || '';
+  if (err) return;
+  cur.classList.remove('open');
+  const nx = $(`.acc[data-sec="${b.dataset.next}"]`); nx.classList.add('open');
+  nx.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+$('#stepSurvey').addEventListener('input', updateStatus);
+
+function validateSec(sec) {
+  if (sec === '2') {
+    if (!getChecks('adminTools').length) return '請勾選您使用的 AI 工具（沒有可勾「尚未使用」）';
+    if (getChecks('adminTools').includes('其他') && !val('adminToolsOther')) return '請填寫「其他」AI 工具名稱';
+  }
+  if (sec === '3') {
+    if (!getChecks('studentPlatforms').length) return '請勾選學生使用的平台';
+    if (getChecks('studentPlatforms').includes('其他') && !val('studentPlatformsOther')) return '請填寫「其他」平台名稱';
+    if (!getChecks('studentTools').length) return '請勾選學生使用的 AI 工具（沒有可勾「尚未使用」）';
+    if (getChecks('studentTools').includes('其他') && !val('studentToolsOther')) return '請填寫「其他」AI 工具名稱';
+  }
+  return '';
+}
+function updateStatus() {
+  const st = {
+    2: !validateSec('2'),
+    3: !validateSec('3'),
+    4: !!(val('lecturerName') || val('lecturerHelp')),
+    5: !!(getChecks('desiredTopics').length || val('suggestion'))
+  };
+  Object.entries(st).forEach(([k, ok]) => {
+    const s = $(`.acc[data-sec="${k}"] .st`);
+    s.textContent = ok ? '✓ 已填寫' : (k === '4' || k === '5' ? '選填' : '未完成');
+    s.classList.toggle('done', ok);
+  });
+}
+
+function collect() {
+  return {
+    trainingDate: val('trainingDate'), trainingName: val('trainingName'), school: val('school'), name: val('name'),
+    completedCourses: getChecks('completedCourses'),
+    adminTools: getChecks('adminTools'), adminToolsOther: val('adminToolsOther'),
+    adminHelps: getChecks('adminHelps'), adminHelpText: val('adminHelpText'),
+    adminProblems: getChecks('adminProblems'), adminProblemText: val('adminProblemText'),
+    studentPlatforms: getChecks('studentPlatforms'), studentPlatformsOther: val('studentPlatformsOther'),
+    studentTools: getChecks('studentTools'), studentToolsOther: val('studentToolsOther'),
+    teachHelps: getChecks('teachHelps'), teachHelpText: val('teachHelpText'),
+    teachProblems: getChecks('teachProblems'), teachProblemText: val('teachProblemText'),
+    lecturerName: val('lecturerName'), lecturerCourse: val('lecturerCourse'), lecturerHelp: val('lecturerHelp'),
+    desiredTopics: getChecks('desiredTopics'), desiredTopicsOther: val('desiredTopicsOther'),
+    suggestion: val('suggestion')
+  };
+}
+
+$('#btnSubmit').onclick = () => {
+  for (const s of ['2', '3']) {
+    const e = validateSec(s);
+    if (e) {
+      $('#submitErr').textContent = `第 ${s} 部分：${e}`;
+      const acc = $(`.acc[data-sec="${s}"]`); acc.classList.add('open'); acc.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+  }
+  $('#submitErr').textContent = '';
+  const d = collect();
+  $('#confirmBody').innerHTML = `
+    <p>${esc(d.trainingDate)}｜${esc(d.trainingName)}<br>${esc(d.school)} ${esc(d.name)}</p>
+    <p>已完成研習：${d.completedCourses.length} 項<br>自己使用 AI：${esc(d.adminTools.join('、'))}<br>學生平台：${esc(d.studentPlatforms.join('、'))}</p>
+    <p>送出後無法修改，確定送出嗎？</p>`;
+  openModal('#mConfirm');
+};
+$('#btnConfirm').onclick = async () => {
+  const btn = $('#btnConfirm');
+  if (!gasReady()) { toast('⚠️ 尚未設定 GAS 網址', 'bad'); return; }
+  busy(btn, true, '送出中…');
+  try {
+    const r = await callGAS_POST({ action: 'submit', data: collect() });
+    if (!r.ok) throw new Error(r.error || '送出失敗');
+    closeModal(btn);
+    $('#stepSurvey').classList.add('hidden');
+    $('#stepDone').classList.remove('hidden');
+    $('#doneInfo').textContent = `${val('school')} ${val('name')} 老師，您的回饋已於 ${r.timestamp} 收到。`;
+    toast('✅ 已送出，感謝填寫', 'ok');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (e) {
+    toast('⚠️ ' + e.message, 'bad');
+  } finally { busy(btn, false); }
+};
+$('#btnAgain').onclick = () => location.reload();
+
+/* ================== 後台 ================== */
+let PW = '';
+let DATA = null;
+try { PW = sessionStorage.getItem('aics_pw') || ''; } catch (e) {}
+
+function initAdmin() {
+  if (PW) { showPanel(); if (!DATA) loadAdmin(); }
+  else { $('#adminLocked').classList.remove('hidden'); $('#adminPanel').classList.add('hidden'); openModal('#mLogin'); setTimeout(() => $('#adminPw').focus(), 50); }
+}
+function showPanel() { $('#adminLocked').classList.add('hidden'); $('#adminPanel').classList.remove('hidden'); }
+$('#btnOpenLogin').onclick = () => { openModal('#mLogin'); $('#adminPw').focus(); };
+$('#adminPw').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btnLogin').click(); });
+$('#btnLogin').onclick = async () => {
+  const pw = $('#adminPw').value;
+  if (!pw) { $('#loginErr').textContent = '請輸入密碼'; return; }
+  if (!gasReady()) { $('#loginErr').textContent = '尚未設定 GAS 網址'; return; }
+  const btn = $('#btnLogin'); busy(btn, true, '驗證中…');
+  try {
+    const r = await callGAS_POST({ action: 'adminLogin', password: pw });
+    if (!r.ok) throw new Error(r.error);
+    PW = pw; try { sessionStorage.setItem('aics_pw', pw); } catch (e) {}
+    $('#loginErr').textContent = ''; $('#adminPw').value = '';
+    closeModal(btn); showPanel(); loadAdmin();
+  } catch (e) { $('#loginErr').textContent = e.message; }
+  finally { busy(btn, false); }
+};
+function logout() { PW = ''; DATA = null; try { sessionStorage.removeItem('aics_pw'); } catch (e) {} initAdmin(); }
+
+async function loadAdmin() {
+  $('#adminSkeleton').classList.remove('hidden'); $('#adminContent').classList.add('hidden');
+  try {
+    const r = await callGAS_POST({ action: 'adminData', password: PW });
+    if (!r.ok) { if (/密碼/.test(r.error)) { toast('請重新登入', 'bad'); return logout(); } throw new Error(r.error); }
+    DATA = r;
+    const sel = $('#filterCourse');
+    sel.innerHTML = '<option value="">全部研習場次</option>' + COURSES.map(c => `<option>${esc(c)}</option>`).join('');
+    renderAdmin();
+    $('#lastLoad').textContent = '資料更新：' + new Date().toLocaleString('zh-TW') + `（共 ${r.rows.length} 筆）`;
+  } catch (e) { toast('⚠️ ' + e.message, 'bad'); }
+  finally { $('#adminSkeleton').classList.add('hidden'); $('#adminContent').classList.remove('hidden'); }
+}
+$('#btnReload').onclick = loadAdmin;
+$('#filterCourse').onchange = renderAdmin;
+
+const split = v => String(v || '').split('、').map(s => s.trim()).filter(Boolean);
+function countMulti(rows, key, options, otherKey) {
+  const m = new Map((options || []).map(o => [o, 0]));
+  rows.forEach(r => split(r[key]).forEach(v => m.set(v, (m.get(v) || 0) + 1)));
+  return [...m.entries()];
+}
+function bars(el, entries, total, sort) {
+  if (sort) entries = entries.slice().sort((a, b) => b[1] - a[1]);
+  if (!total) { el.innerHTML = '<div class="muted">尚無資料</div>'; return; }
+  el.innerHTML = entries.map(([k, n]) => {
+    const p = total ? Math.round(n / total * 1000) / 10 : 0;
+    return `<div class="row"><div title="${esc(k)}">${esc(k)}</div><div class="track"><div class="fill" style="width:${p}%"></div></div><div class="num">${n} 人・${p}%</div></div>`;
+  }).join('');
+}
+function comments(el, rows, items) {
+  const list = [];
+  rows.forEach(r => items.forEach(([key, label]) => { if (r[key]) list.push({ r, label, text: r[key] }); }));
+  el.innerHTML = list.length ? list.map(c => `<div class="cmt"><div class="who"><span class="pill">${esc(c.label)}</span>${esc(c.r.timestamp)}・${esc(c.r.school)} ${esc(c.r.name)}</div><div class="txt">${esc(c.text)}</div></div>`).join('') : '<div class="muted">尚無留言</div>';
+}
+function renderAdmin() {
+  if (!DATA) return;
+  const f = $('#filterCourse').value;
+  const rows = DATA.rows.filter(r => !f || r.trainingName === f); // 已由後端排序：新→舊
+  const N = rows.length;
+  const schools = new Set(rows.map(r => r.school)).size;
+  const avg = N ? (rows.reduce((s, r) => s + (+r.completedCount || 0), 0) / N).toFixed(1) : '0';
+  const aiUse = N ? Math.round(rows.filter(r => split(r.adminTools).some(t => t !== '尚未使用')).length / N * 100) : 0;
+  $('#metrics').innerHTML = [
+    ['回覆份數', N], ['參與學校數', schools], ['平均已完成研習', avg + ' 項'], ['教師使用 AI 比例', aiUse + '%']
+  ].map(([l, v]) => `<div class="metric"><div class="l">${l}</div><div class="v">${v}</div></div>`).join('');
+
+  bars($('#chTraining'), countMulti(rows, 'trainingName', COURSES), N);
+  bars($('#chCourses'), countMulti(rows, 'completedCourses', OPTS.completedCourses), N);
+  bars($('#chCount'), [0,1,2,3,4,5,6].map(k => [k + ' 項', rows.filter(r => +r.completedCount === k).length]), N);
+  bars($('#chAdminTools'), countMulti(rows, 'adminTools', OPTS.adminTools), N, true);
+  bars($('#chAdminHelps'), countMulti(rows, 'adminHelps', OPTS.adminHelps), N, true);
+  bars($('#chAdminProblems'), countMulti(rows, 'adminProblems', OPTS.adminProblems), N, true);
+  bars($('#chPlatforms'), countMulti(rows, 'studentPlatforms', OPTS.studentPlatforms), N, true);
+  bars($('#chStudentTools'), countMulti(rows, 'studentTools', OPTS.studentTools), N, true);
+  bars($('#chTeachHelps'), countMulti(rows, 'teachHelps', OPTS.teachHelps), N, true);
+  bars($('#chTeachProblems'), countMulti(rows, 'teachProblems', OPTS.teachProblems), N, true);
+  bars($('#chTopics'), countMulti(rows, 'desiredTopics', OPTS.desiredTopics), N, true);
+  const lecRows = rows.filter(r => r.lecturerName);
+  bars($('#chLecturer'), countMulti(lecRows, 'lecturerName', []).slice(0, 10), lecRows.length, true);
+  bars($('#chLecturerCourse'), countMulti(lecRows, 'lecturerCourse', COURSES), lecRows.length, true);
+
+  comments($('#cmAdmin'), rows, [['adminToolsOther', '其他AI工具'], ['adminHelpText', '幫助'], ['adminProblemText', '問題']]);
+  comments($('#cmTeach'), rows, [['studentPlatformsOther', '其他平台'], ['studentToolsOther', '其他AI工具'], ['teachHelpText', '幫助'], ['teachProblemText', '問題']]);
+  comments($('#cmLecturer'), lecRows.map(r => ({ ...r, lecturerHelp: r.lecturerHelp ? `【${r.lecturerName}】${r.lecturerHelp}` : '' })), [['lecturerHelp', '講師']]);
+  comments($('#cmSuggest'), rows, [['desiredTopicsOther', '其他研習'], ['suggestion', '建議']]);
+
+  renderSummary(DATA.summary);
+  renderTable();
+}
+function renderTable() {
+  const q = $('#tblSearch').value.trim();
+  const f = $('#filterCourse').value;
+  const rows = DATA.rows.filter(r => (!f || r.trainingName === f) && (!q || Object.values(r).join(' ').includes(q)));
+  $('#tbl').innerHTML = '<thead><tr>' + DATA.fields.map(x => `<th>${esc(x[1])}</th>`).join('') + '</tr></thead><tbody>' +
+    rows.map(r => '<tr>' + DATA.fields.map(([k]) => `<td>${esc(r[k])}</td>`).join('') + '</tr>').join('') + '</tbody>';
+}
+$('#tblSearch').addEventListener('input', renderTable);
+
+function mdLite(s) {
+  return esc(s).replace(/^### (.*)$/gm, '<h3>$1</h3>').replace(/^## (.*)$/gm, '<h3>$1</h3>').replace(/^# (.*)$/gm, '<h3>$1</h3>')
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^\s*[-*] /gm, '• ');
+}
+function renderSummary(s) {
+  if (!s) return;
+  $('#aiBox').innerHTML = `<div class="muted" style="margin-bottom:8px">產生時間 ${esc(s.time)}・納入 ${esc(s.count)} 份・${esc(s.model)}　<button class="btn sm" id="btnCopyAI">複製總結</button></div><div class="summary">${mdLite(s.text)}</div>`;
+  $('#btnCopyAI').onclick = () => navigator.clipboard.writeText(s.text).then(() => toast('已複製總結', 'ok'));
+}
+async function runAI() {
+  const btn = $('#btnAI'); busy(btn, true, 'AI 總結中…');
+  $('#aiBox').innerHTML = '<div class="sk" style="width:40%"></div><div class="sk"></div><div class="sk" style="width:85%"></div><div class="sk" style="width:70%"></div>';
+  try {
+    const r = await callGAS_POST({ action: 'summarize', password: PW });
+    if (!r.ok) throw new Error(r.error);
+    DATA.summary = r.summary; renderSummary(r.summary); toast('✨ AI 總結已更新', 'ok');
+  } catch (e) { $('#aiBox').innerHTML = `<span class="err">${esc(e.message)}</span>`; toast('⚠️ ' + e.message, 'bad'); }
+  finally { busy(btn, false); }
+}
+$('#btnAI').onclick = runAI;
+
+function exportCSV() {
+  if (!DATA) return;
+  const f = $('#filterCourse').value;
+  const rows = DATA.rows.filter(r => !f || r.trainingName === f);
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const csv = '﻿' + [DATA.fields.map(x => q(x[1])).join(',')].concat(rows.map(r => DATA.fields.map(([k]) => q(r[k])).join(','))).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = '跨校社群AI智慧校園問卷_' + new Date().toISOString().slice(0, 10) + '.csv';
+  a.click();
+}
+const kb = $('#kebab');
+kb.querySelector('button').onclick = e => { e.stopPropagation(); kb.classList.toggle('open'); };
+document.addEventListener('click', () => kb.classList.remove('open'));
+kb.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+  kb.classList.remove('open');
+  ({ csv: exportCSV, sheet: () => DATA && window.open(DATA.sheetUrl, '_blank'), ai: runAI, logout })[b.dataset.k]();
+});
+
+/* ================== 啟動 ================== */
+buildOpts();
+updateStatus();
+route();
+if (gasReady()) callGAS_JSONP({ action: 'ping' }, err => showErrBanner(!!err));
+</script>
+</body>
+</html>
