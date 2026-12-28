@@ -340,8 +340,9 @@ footer button{background:none;border:0;color:var(--pri);cursor:pointer;font:inhe
 <script>
 /* ================== 設定 ================== */
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyJ4vGWJKUhjwbdxzbSvLjJn56CMMNJbQS2XV5eeC8-7fH3ToJ-C5nbHIE4E_ekNrrPuQ/exec';
-const APP_VERSION = 'v1.1.1';
+const APP_VERSION = 'v1.1.2';
 const CHANGELOG = [
+  { version: 'v1.1.2', date: '2026-12-28', desc: '「自己使用的 AI 工具」與「學生使用的 AI 工具」新增 Grok、Muse 選項；其他題目與既有填答不變' },
   { version: 'v1.1.1', date: '2026-12-26', desc: '計畫名稱更新為「AI人才方舟計畫　車城國小跨校社群」；問卷題目與資料不變' },
   { version: 'v1.1.0', date: '2026-11-29', desc: '第3部分學生平台新增 PaGamO；第4、5部分改為必填；放大字體與選項按鈕，手機與平板選項改兩欄，方便載具填寫' },
   { version: 'v1.0.0', date: '2026-11-29', desc: '首版：基本資料＋四部分問卷、教師後台（選項比例、留言新到舊、明細、CSV 匯出）、Gemini 學員建議總結' }
@@ -357,11 +358,11 @@ const COURSES = [
 ];
 const OPTS = {
   completedCourses: COURSES.map(c => c.split('（')[0]),
-  adminTools: ['e度', 'Gemini', 'ChatGPT', 'Claude', '尚未使用', '其他'],
+  adminTools: ['e度', 'Gemini', 'ChatGPT', 'Claude', 'Grok', 'Muse', '尚未使用', '其他'],
   adminHelps: ['公文／簽呈撰寫', '會議紀錄整理', '資料統計分析', '活動企劃與成果報告', '行政流程自動化', '家長／對外溝通文稿', '其他'],
   adminProblems: ['資料隱私與資安', '內容正確性需查核', '同仁數位能力落差', '經費與帳號授權', '過度依賴 AI', '學習成本與時間', '其他'],
   studentPlatforms: ['因材網', '均一', '學習吧', 'Cool English', 'PaGamO', '其他'],
-  studentTools: ['e度', 'Gemini', 'ChatGPT', 'Claude', '尚未使用', '其他'],
+  studentTools: ['e度', 'Gemini', 'ChatGPT', 'Claude', 'Grok', 'Muse', '尚未使用', '其他'],
   teachHelps: ['差異化／個別化學習', '教材與學習單生成', '即時回饋與評量', '提升學習動機', '減輕備課負擔', '補救教學', '其他'],
   teachProblems: ['學生抄襲或過度依賴', 'AI 內容錯誤', '學生帳號與年齡限制', '設備或網路不足', '城鄉數位落差', '資訊倫理與隱私', '其他'],
   desiredTopics: ['生成式 AI 教學實作', 'AI 行政自動化（GAS／試算表）', 'AI 素養與資訊倫理', '因材網等平台進階應用', 'AI 評量與差異化教學', '程式設計與 AI 機器人', 'AI 繪圖／影音創作', '其他']
