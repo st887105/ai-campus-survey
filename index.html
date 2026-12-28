@@ -64,11 +64,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);outline-off
 .metric{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
 .metric .v{font-size:28px;font-weight:700;color:var(--pri-d)}
 .metric .l{font-size:13px;color:var(--tx2)}
-.bars .row{display:grid;grid-template-columns:minmax(90px,180px) 1fr 82px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
-.bars .track{background:#eef1f6;border-radius:6px;height:16px;overflow:hidden}
+.bars .row{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:flex-end;margin:12px 0;font-size:14px}
+.bars .row>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.bars .track{order:1;flex:0 0 100%;background:#eef1f6;border-radius:6px;height:16px;overflow:hidden}
 .bars .fill{background:var(--pri);height:100%;border-radius:6px}
-.bars .num{text-align:right;color:var(--tx2);font-variant-numeric:tabular-nums}
-@media(max-width:520px){.bars .row{grid-template-columns:1fr 70px}.bars .track{grid-column:1/-1;grid-row:2}}
+.bars .num{text-align:right;white-space:nowrap;color:var(--tx2);font-variant-numeric:tabular-nums}
 .sec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
 @media(max-width:400px){.sec-grid{grid-template-columns:1fr}}
 .cmt{border-bottom:1px solid var(--line);padding:10px 0}
@@ -340,8 +340,9 @@ footer button{background:none;border:0;color:var(--pri);cursor:pointer;font:inhe
 <script>
 /* ================== 設定 ================== */
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyJ4vGWJKUhjwbdxzbSvLjJn56CMMNJbQS2XV5eeC8-7fH3ToJ-C5nbHIE4E_ekNrrPuQ/exec';
-const APP_VERSION = 'v1.1.2';
+const APP_VERSION = 'v1.1.3';
 const CHANGELOG = [
+  { version: 'v1.1.3', date: '2026-12-28', desc: '修正教師後台統計長條被擠成圓點：長條改放在名稱下方，電腦與手機都用整列寬度；題目與資料不變' },
   { version: 'v1.1.2', date: '2026-12-28', desc: '「自己使用的 AI 工具」與「學生使用的 AI 工具」新增 Grok、Muse 選項；其他題目與既有填答不變' },
   { version: 'v1.1.1', date: '2026-12-26', desc: '計畫名稱更新為「AI人才方舟計畫　車城國小跨校社群」；問卷題目與資料不變' },
   { version: 'v1.1.0', date: '2026-11-29', desc: '第3部分學生平台新增 PaGamO；第4、5部分改為必填；放大字體與選項按鈕，手機與平板選項改兩欄，方便載具填寫' },
